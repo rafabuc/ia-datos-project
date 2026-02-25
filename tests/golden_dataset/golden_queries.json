@@ -1,0 +1,346 @@
+{
+  "version": "1.0",
+  "description": "Golden dataset for VISA dispute rules search - 20+ known queries with expected results",
+  "created": "2026-02-24",
+  "collection": "visa_dispute_rules_v2023_4",
+  "queries": [
+    {
+      "id": "exact_001",
+      "name": "Exact lookup - Reason code 10.4",
+      "query": "Reason code 10.4",
+      "reason_code": "10.4",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "10.4",
+        "expected_title_keywords": ["fraud", "card-absent", "card not present"],
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "exact_002",
+      "name": "Exact lookup - Reason code 10.3",
+      "query": "Reason code 10.3",
+      "reason_code": "10.3",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "10.3",
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "exact_003",
+      "name": "Exact lookup - Reason code 11.1",
+      "query": "Authorization issues",
+      "reason_code": "11.1",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "11.1",
+        "expected_title_keywords": ["authorization"],
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "exact_004",
+      "name": "Exact lookup - Reason code 12.1",
+      "query": "Processing errors",
+      "reason_code": "12.1",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "12.1",
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "exact_005",
+      "name": "Exact lookup - Reason code 13.1",
+      "query": "Merchandise not received",
+      "reason_code": "13.1",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "13.1",
+        "expected_title_keywords": ["merchandise", "not received"],
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "semantic_001",
+      "name": "Semantic - Fraudulent card not present",
+      "query": "fraudulent card not present transaction",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 3,
+        "expected_reason_codes": ["10.4", "10.3", "10.2"],
+        "min_confidence": 70
+      }
+    },
+    {
+      "id": "semantic_002",
+      "name": "Semantic - Authorization declined",
+      "query": "authorization was declined by issuer",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 3,
+        "expected_reason_codes": ["11.1", "11.2", "11.3"],
+        "min_confidence": 65
+      }
+    },
+    {
+      "id": "semantic_003",
+      "name": "Semantic - Duplicate processing",
+      "query": "transaction was processed multiple times duplicate",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "expected_reason_codes": ["12.1", "12.2"],
+        "min_confidence": 65
+      }
+    },
+    {
+      "id": "semantic_004",
+      "name": "Semantic - Services not provided",
+      "query": "services were not provided as agreed",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "expected_reason_codes": ["13.1", "13.2", "13.3"],
+        "min_confidence": 60
+      }
+    },
+    {
+      "id": "semantic_005",
+      "name": "Semantic - Counterfeit card",
+      "query": "counterfeit card fraud physical card",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "expected_reason_codes": ["10.1", "10.2"],
+        "min_confidence": 65
+      }
+    },
+    {
+      "id": "semantic_006",
+      "name": "Semantic - Cardholder doesn't recognize",
+      "query": "cardholder does not recognize transaction",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "min_confidence": 60
+      }
+    },
+    {
+      "id": "semantic_007",
+      "name": "Semantic - Incorrect amount charged",
+      "query": "incorrect amount was charged to card",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "expected_reason_codes": ["12.3", "12.4"],
+        "min_confidence": 60
+      }
+    },
+    {
+      "id": "semantic_008",
+      "name": "Semantic - EMV liability shift",
+      "query": "EMV chip transaction liability shift",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 1,
+        "min_confidence": 55
+      }
+    },
+    {
+      "id": "semantic_009",
+      "name": "Semantic - Card-present fraud",
+      "query": "fraud occurred with card present at terminal",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "expected_reason_codes": ["10.1", "10.2"],
+        "min_confidence": 60
+      }
+    },
+    {
+      "id": "semantic_010",
+      "name": "Semantic - Credit not processed",
+      "query": "merchant did not process credit refund",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 2,
+        "expected_reason_codes": ["13.4", "13.5"],
+        "min_confidence": 60
+      }
+    },
+    {
+      "id": "hybrid_001",
+      "name": "Hybrid - Nonexistent code fallback",
+      "query": "fraud transaction",
+      "reason_code": "99.9",
+      "max_results": 10,
+      "expected": {
+        "search_type": "hybrid",
+        "min_results": 3,
+        "expected_reason_codes": ["10.1", "10.2", "10.3", "10.4"],
+        "min_confidence": 60
+      }
+    },
+    {
+      "id": "edge_001",
+      "name": "Edge case - Empty reason code",
+      "query": "dispute conditions",
+      "reason_code": "",
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 1,
+        "min_confidence": 50
+      }
+    },
+    {
+      "id": "edge_002",
+      "name": "Edge case - Very specific query",
+      "query": "3 Dispute Conditions Condition 10.4 Other Fraud Card-Absent Environment",
+      "reason_code": null,
+      "max_results": 5,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 1,
+        "expected_reason_codes": ["10.4"],
+        "min_confidence": 80
+      }
+    },
+    {
+      "id": "edge_003",
+      "name": "Edge case - Generic query",
+      "query": "visa rules",
+      "reason_code": null,
+      "max_results": 10,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 5,
+        "min_confidence": 30
+      }
+    },
+    {
+      "id": "edge_004",
+      "name": "Edge case - Max results 1",
+      "query": "fraud",
+      "reason_code": null,
+      "max_results": 1,
+      "expected": {
+        "search_type": "semantic",
+        "min_results": 1,
+        "max_results": 1,
+        "min_confidence": 50
+      }
+    },
+    {
+      "id": "coverage_001",
+      "name": "Coverage - Reason code 10.1",
+      "query": "EMV counterfeit",
+      "reason_code": "10.1",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "10.1",
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "coverage_002",
+      "name": "Coverage - Reason code 10.2",
+      "query": "card verification value",
+      "reason_code": "10.2",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "10.2",
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "coverage_003",
+      "name": "Coverage - Reason code 11.2",
+      "query": "authorization approval expired",
+      "reason_code": "11.2",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "11.2",
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "coverage_004",
+      "name": "Coverage - Reason code 11.3",
+      "query": "no authorization obtained",
+      "reason_code": "11.3",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "11.3",
+        "min_confidence": 100
+      }
+    },
+    {
+      "id": "coverage_005",
+      "name": "Coverage - Reason code 12.2",
+      "query": "incorrect transaction code",
+      "reason_code": "12.2",
+      "max_results": 5,
+      "expected": {
+        "search_type": "exact",
+        "min_results": 1,
+        "must_contain_reason_code": "12.2",
+        "min_confidence": 100
+      }
+    }
+  ],
+  "metadata": {
+    "total_queries": 25,
+    "exact_queries": 9,
+    "semantic_queries": 10,
+    "hybrid_queries": 1,
+    "edge_cases": 4,
+    "coverage_queries": 5,
+    "unique_reason_codes_tested": [
+      "10.1", "10.2", "10.3", "10.4",
+      "11.1", "11.2", "11.3",
+      "12.1", "12.2",
+      "13.1"
+    ]
+  }
+}

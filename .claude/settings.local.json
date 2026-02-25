@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(tree:*)",
+      "Bash(touch:*)",
+      "Bash(find:*)",
+      "Bash(source:*)",
+      "Bash(python scripts/test_chromadb.py:*)",
+      "Bash(python scripts/test_fastmcp.py:*)",
+      "Bash(chmod:*)",
+      "Bash(python scripts/ingest_pdf.py:*)",
+      "Bash(python scripts/test_search.py:*)",
+      "Bash(python scripts/seed_warehouse.py:*)",
+      "Bash(python scripts/test_readonly.py:*)",
+      "Bash(python:*)",
+      "Bash(timeout 10 python:*)",
+      "Bash(timeout 15 python:*)",
+      "Bash(timeout 30 python:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

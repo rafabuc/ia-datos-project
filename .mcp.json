@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "visa-dispute-resolver": {
+      "command": "python",
+      "args": ["-m", "src.server"],
+      "cwd": "/mnt/d/workspace/codigo-facilito/ia-datos-proyecto",
+      "env": {
+        "PYTHONPATH": ".",
+        "LOG_LEVEL": "INFO",
+        "CHROMA_DB_DIR": "data/chroma_db",
+        "WAREHOUSE_DB_PATH": "data/warehouse/disputes.db"
+      }
+    }
+  }
+}

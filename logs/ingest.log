@@ -1,0 +1,93 @@
+2026-02-24 12:20:28,867 - __main__ - INFO - ================================================================================
+2026-02-24 12:20:28,868 - __main__ - INFO - VISA PDF Ingestion Pipeline
+2026-02-24 12:20:28,868 - __main__ - INFO - ================================================================================
+2026-02-24 12:20:28,868 - __main__ - INFO - PDF: data/pdfs/visa_dispute_rules.pdf
+2026-02-24 12:20:28,868 - __main__ - INFO - Version: v2023.4
+2026-02-24 12:20:28,869 - __main__ - INFO - Output: /mnt/d/workspace/codigo-facilito/ia-datos-proyecto/data/chroma_db
+2026-02-24 12:20:28,869 - __main__ - INFO - Dry run: False
+2026-02-24 12:20:28,869 - __main__ - INFO - ================================================================================
+2026-02-24 12:20:28,871 - __main__ - INFO - 
+[1/5] Extracting text from PDF...
+2026-02-24 12:20:28,872 - src.pdf_processor.extractor - INFO - Using pdfplumber backend (auto-selected)
+2026-02-24 12:20:29,214 - src.pdf_processor.extractor - INFO - Extracting 67 pages from visa_dispute_rules.pdf using pdfplumber
+2026-02-24 12:20:41,075 - src.pdf_processor.extractor - INFO - Successfully extracted 67 pages
+2026-02-24 12:20:41,076 - __main__ - INFO - ✓ Extracted 67 pages
+2026-02-24 12:20:41,076 - __main__ - INFO - 
+[2/5] Parsing metadata...
+2026-02-24 12:20:41,107 - src.pdf_processor.metadata_parser - INFO - Extracted metadata for 67 pages
+2026-02-24 12:20:41,108 - src.pdf_processor.metadata_parser - INFO - Metadata stats: 0 sections, 35 reason codes, 47 titles
+2026-02-24 12:20:41,109 - __main__ - INFO - ✓ Parsed metadata for 67 pages
+2026-02-24 12:20:41,109 - __main__ - INFO - 
+[3/5] Chunking text (size=500, overlap=50)...
+2026-02-24 12:20:41,121 - src.pdf_processor.chunker - INFO - Created 74 chunks from 67 pages (avg 1.1 chunks/page)
+2026-02-24 12:20:41,122 - __main__ - INFO - ✓ Created 74 chunks
+2026-02-24 12:20:41,122 - src.pdf_processor.chunker - INFO - Chunk statistics: 74 chunks, avg size 1560 chars, from 67 pages
+2026-02-24 12:20:41,123 - __main__ - INFO -   Total chars: 115,428
+2026-02-24 12:20:41,123 - __main__ - INFO -   Avg chunk size: 1560 chars
+2026-02-24 12:20:41,123 - __main__ - INFO -   Min/Max: 33/2861 chars
+2026-02-24 12:20:41,124 - __main__ - INFO - 
+[4/5] Preparing collection: visa_dispute_rules_v2023_4
+2026-02-24 12:20:44,262 - src.pdf_processor.indexer - INFO - Found 0 collections: []
+2026-02-24 12:20:44,263 - __main__ - INFO - 
+[5/5] Indexing 74 chunks in ChromaDB...
+2026-02-24 12:20:44,263 - __main__ - INFO -   Batch size: 32
+2026-02-24 12:20:44,263 - src.pdf_processor.indexer - INFO - Indexing 74 chunks to collection 'visa_dispute_rules_v2023_4'
+2026-02-24 12:20:44,264 - src.pdf_processor.indexer - INFO - ChromaDB path: /mnt/d/workspace/codigo-facilito/ia-datos-proyecto/data/chroma_db
+2026-02-24 12:20:44,264 - src.pdf_processor.indexer - INFO - Model: all-MiniLM-L6-v2
+2026-02-24 12:20:44,264 - src.pdf_processor.indexer - INFO - Loading embedding model...
+2026-02-24 12:20:44,266 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: cuda:0
+2026-02-24 12:20:44,266 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: all-MiniLM-L6-v2
+2026-02-24 12:20:44,713 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:44,739 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:44,838 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:44,862 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:44,952 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:44,954 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-02-24 12:20:44,978 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config_sentence_transformers.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:45,769 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:45,793 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/README.md "HTTP/1.1 200 OK"
+2026-02-24 12:20:45,890 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:45,928 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/modules.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:46,032 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:46,060 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/sentence_bert_config.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:46,153 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+2026-02-24 12:20:46,244 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:46,269 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:47,563 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:47,587 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/config.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:47,683 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:47,706 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:48,086 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-02-24 12:20:48,242 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-02-24 12:20:48,531 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/1_Pooling/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 12:20:48,555 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/c9745ed1d9f207416be6d2e6f8de32d1f16199bf/1_Pooling%2Fconfig.json "HTTP/1.1 200 OK"
+2026-02-24 12:20:48,647 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-02-24 12:20:52,224 - src.pdf_processor.indexer - INFO - Model loaded: all-MiniLM-L6-v2 (dimension=384)
+2026-02-24 12:20:52,231 - src.pdf_processor.indexer - INFO - ChromaDB client created
+2026-02-24 12:20:52,351 - src.pdf_processor.indexer - INFO - Collection 'visa_dispute_rules_v2023_4' ready (existing count: 0)
+2026-02-24 12:20:52,352 - src.pdf_processor.indexer - INFO - Generating embeddings (batch_size=32)...
+2026-02-24 12:21:06,606 - src.pdf_processor.indexer - INFO - Generated 74 embeddings
+2026-02-24 12:21:06,607 - src.pdf_processor.indexer - INFO - Adding 74 chunks to ChromaDB...
+2026-02-24 12:21:06,970 - src.pdf_processor.indexer - INFO - ✓ Successfully indexed 74 chunks
+2026-02-24 12:21:06,978 - src.pdf_processor.indexer - INFO - ============================================================
+2026-02-24 12:21:06,978 - src.pdf_processor.indexer - INFO - Index Statistics:
+2026-02-24 12:21:06,979 - src.pdf_processor.indexer - INFO -   Total chunks in collection: 74
+2026-02-24 12:21:06,979 - src.pdf_processor.indexer - INFO -   Unique sections: 0
+2026-02-24 12:21:06,979 - src.pdf_processor.indexer - INFO -   Unique reason codes: 24
+2026-02-24 12:21:06,979 - src.pdf_processor.indexer - INFO -   Unique pages: 67
+2026-02-24 12:21:06,980 - src.pdf_processor.indexer - INFO - ============================================================
+2026-02-24 12:21:06,987 - __main__ - INFO - ✓ Indexed 74 chunks
+2026-02-24 12:21:06,987 - __main__ - INFO - 
+================================================================================
+2026-02-24 12:21:06,988 - __main__ - INFO - INGESTION COMPLETE
+2026-02-24 12:21:06,988 - __main__ - INFO - ================================================================================
+2026-02-24 12:21:06,988 - __main__ - INFO - ✓ Processed: 67 pages → 74 chunks
+2026-02-24 12:21:06,988 - __main__ - INFO - ✓ Collection: visa_dispute_rules_v2023_4
+2026-02-24 12:21:06,989 - __main__ - INFO - ✓ Location: /mnt/d/workspace/codigo-facilito/ia-datos-proyecto/data/chroma_db
+2026-02-24 12:21:06,989 - __main__ - INFO - ✓ Time: 38.1s (1.9 chunks/sec)
+2026-02-24 12:21:06,989 - __main__ - INFO - ================================================================================
+2026-02-24 12:21:06,990 - __main__ - INFO - 
+Next steps:
+2026-02-24 12:21:06,990 - __main__ - INFO -   1. Test search: python scripts/test_search.py --collection visa_dispute_rules_v2023_4
+2026-02-24 12:21:06,990 - __main__ - INFO -   2. Start MCP server: python -m src.server
+2026-02-24 12:21:06,991 - __main__ - INFO - 
